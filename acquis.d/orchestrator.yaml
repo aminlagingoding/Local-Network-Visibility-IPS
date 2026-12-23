@@ -1,0 +1,8 @@
+# CrowdSec acquisition config for optional orchestrator audit log ingestion.
+# Note: Primary enforcement in this project pushes decisions directly to CrowdSec LAPI.
+# Mount log files into CrowdSec if you add file-based log parsing scenarios later.
+source: file
+filenames:
+  - /var/log/orchestrator/security.log
+labels:
+  type: orchestrator
