@@ -1,0 +1,50 @@
+{
+  "code_name": "port_risk_audit",
+  "unique_prefix": "PORT_RISK",
+  "plugin_type": "other",
+  "enabled": true,
+  "data_source": "script",
+  "show_ui": true,
+  "localized": ["display_name", "description", "icon"],
+  "display_name": [
+    { "language_code": "en_us", "string": "Port Risk Audit" }
+  ],
+  "description": [
+    {
+      "language_code": "en_us",
+      "string": "Runs targeted Nmap scans on newly discovered devices, computes risk scores, and sends HMAC-SHA256 webhooks to the SOC orchestrator."
+    }
+  ],
+  "icon": [
+    { "language_code": "en_us", "string": "<i class=\"fa fa-shield-alt\"></i>" }
+  ],
+  "settings": [
+    {
+      "function": "RUN",
+      "type": { "dataType": "string", "elements": [{ "elementType": "select", "elementHasInputValue": false }] },
+      "default_value": "schedule",
+      "options": ["disabled", "once", "schedule"],
+      "localized": ["name", "description"],
+      "name": [{ "language_code": "en_us", "string": "When to run" }],
+      "description": [{ "language_code": "en_us", "string": "Enable plugin execution schedule." }]
+    },
+    {
+      "function": "CMD",
+      "type": { "dataType": "string", "elements": [{ "elementType": "input", "elementHasInputValue": true }] },
+      "default_value": "python3 /app/front/plugins/port_risk_audit/script.py",
+      "options": [],
+      "localized": ["name", "description"],
+      "name": [{ "language_code": "en_us", "string": "Command" }],
+      "description": [{ "language_code": "en_us", "string": "Plugin command executed by NetAlertX." }]
+    },
+    {
+      "function": "RUN_SCHD",
+      "type": { "dataType": "string", "elements": [{ "elementType": "input", "elementHasInputValue": true }] },
+      "default_value": "*/5 * * * *",
+      "options": [],
+      "localized": ["name", "description"],
+      "name": [{ "language_code": "en_us", "string": "Schedule" }],
+      "description": [{ "language_code": "en_us", "string": "Cron schedule for auditing newly seen devices." }]
+    }
+  ]
+}
